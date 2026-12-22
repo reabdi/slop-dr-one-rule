@@ -411,6 +411,8 @@ def guardrail_changes(repo: Path, base_ref: str, suppressions_file: Path) -> tup
     for name, c in _by_key(old.get("components"), lambda c: c.get("name")).items():
         if c.get("sensitive", True) is not False and now_comps.get(name, {}).get("sensitive") is False:
             lines.append(f"component no longer sensitive: {name}")
+    for name in sorted(set(_enforced_patterns(old)) - set(_enforced_patterns(new))):
+        lines.append(f"enforced pattern dropped: {name}")
     widened = sorted(set(_exclude(new)) - set(_exclude(old)))
     if widened:
         lines.append(f"exclude widened: {', '.join(widened)}")
@@ -664,7 +666,7 @@ def _read_config(repo: Path) -> dict:
 # (exclude_reasons, folded, notes, proposed_kinds) are accepted though nothing reads them.
 KINDS = ("unclassified", "ui", "agent-pipeline", "api", "cli", "data-model", "native-app", "library")
 TOP_KEYS = ("version", "components", "checks", "revert_window", "reviewed", "guardrail_changes", "exclude", "tier",
-            "garden", "exclude_reasons", "folded", "notes")
+            "garden", "enforce_patterns", "exclude_reasons", "folded", "notes")
 COMPONENT_KEYS = ("name", "stack", "paths", "kind", "sensitive", "trust_level", "commands", "verify", "tools",
                   "declared", "proposed_kinds")
 CHECK_KEYS = ("tool", "format", "command", "cwd", "paths")
@@ -739,6 +741,9 @@ def _config_problems(config) -> list[str]:
     exclude = config.get("exclude", [])
     if not (isinstance(exclude, list) and all(isinstance(g, str) for g in exclude)):
         problems.append("'exclude' must be a list of globs")
+    enforce = config.get("enforce_patterns", [])
+    if not (isinstance(enforce, list) and all(isinstance(n, str) for n in enforce)):
+        problems.append("'enforce_patterns' must be a list of suppression pattern names")
     return problems + key_problems(config)
 
 
@@ -834,6 +839,12 @@ def _load_patterns(file: Path) -> list[dict] | None:
     return patterns
 
 
+def _enforced_patterns(config) -> list[str]:
+    """The observed suppression patterns the config makes fail the check (`enforce_patterns`); only strings count."""
+    names = config.get("enforce_patterns") if isinstance(config, dict) else None
+    return [n for n in names if isinstance(n, str)] if isinstance(names, list) else []
+
+
 def _exclude(config) -> list[str]:
     """The config's `exclude` globs (slopdr/config.py validates them; here only strings count)."""
     globs = config.get("exclude") if isinstance(config, dict) else None
@@ -892,8 +903,9 @@ def cmd_check(args) -> int:
               "baseline growth not compared")
     guard, mode = (guardrail_changes(args.repo, args.base_ref, args.suppressions_file)
                    if args.base_ref else ([], "observe"))
-    # An observed pattern's hits are listed but never fail the check.
-    observed = {p["name"] for p in _load_patterns(args.suppressions_file) or [] if p.get("observed") is True}
+    # An observed pattern's hits are listed but never fail the check, unless the config's enforce_patterns names it.
+    observed = {p["name"] for p in _load_patterns(args.suppressions_file) or [] if p.get("observed") is True} - set(
+        _enforced_patterns(_read_config(args.repo)))
 
     def is_observed(r: dict) -> bool:
         return r["tool"] == SUPPRESSIONS_TOOL and r["rule"] in observed
