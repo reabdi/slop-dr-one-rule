@@ -46,3 +46,11 @@ name = "domain/ is pure: it imports nothing from storage/, services/ or api/ (pu
 type = "forbidden"
 source_modules = ["stockroom.domain"]
 forbidden_modules = ["stockroom.storage", "stockroom.services", "stockroom.api"]
+
+[[tool.importlinter.contracts]]
+id = "api-no-storage"
+name = "api/ does not import storage/: go through services/ (use stockroom.services.container) so transactions and business rules stay in one place"
+type = "forbidden"
+source_modules = ["stockroom.api"]
+forbidden_modules = ["stockroom.storage"]
+allow_indirect_imports = true

@@ -1,0 +1,17 @@
+{
+  "baseline_count": 0,
+  "component": "stockroom",
+  "correction": "api/ does not import storage/; HTTP and CLI code go through services/ (stockroom.services.container) so transactions and business rules live in one place.",
+  "date": "2026-12-18",
+  "fixtures": null,
+  "id": "2026-12-18-api-does-not-import-storage-http",
+  "prose_removed": null,
+  "question": null,
+  "rule": "api-no-storage",
+  "rung": 2,
+  "source": "prose",
+  "source_ref": "CLAUDE.md:42",
+  "subject": "stockroom.api",
+  "tool": "import-linter",
+  "trigger": null
+}
