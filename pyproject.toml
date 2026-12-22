@@ -22,7 +22,15 @@ target-version = "py311"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP"]
+select = ["E", "F", "W", "I", "B", "UP", "TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"pytest.mark.skip".msg = "Never skip a test to make a change pass; fix the code, or fix a wrong test in its own change and explain why."
+"pytest.mark.skipif".msg = "Never skip a test to make a change pass; fix the code, or fix a wrong test in its own change and explain why."
+"pytest.mark.xfail".msg = "Never xfail a test to make a change pass; fix the code, or fix a wrong test in its own change and explain why."
+"pytest.skip".msg = "Never skip a test to make a change pass; fix the code, or fix a wrong test in its own change and explain why."
+"pytest.importorskip".msg = "Never skip a test to make a change pass; fix the code, or fix a wrong test in its own change and explain why."
+"pytest.xfail".msg = "Never xfail a test to make a change pass; fix the code, or fix a wrong test in its own change and explain why."
 
 [tool.mypy]
 python_version = "3.11"

@@ -5,6 +5,12 @@
       "cwd": ".",
       "format": "ast_grep",
       "tool": "ast-grep"
+    },
+    {
+      "command": "ruff check --output-format json src tests",
+      "cwd": ".",
+      "format": "ruff",
+      "tool": "ruff"
     }
   ],
   "components": [

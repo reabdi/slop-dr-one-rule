@@ -1,0 +1,20 @@
+{
+  "baseline_count": 0,
+  "component": "stockroom",
+  "correction": "Never skip, xfail or weaken an existing test to make a change pass; fix the code, or fix a wrong test in its own change and say why.",
+  "date": "2026-12-18",
+  "fixtures": {
+    "bad": ".slop-dr/rules/fixtures/no-skip-tests/bad.py",
+    "good": ".slop-dr/rules/fixtures/no-skip-tests/good.py"
+  },
+  "id": "2026-12-18-never-skip-xfail-or-weaken-an",
+  "prose_removed": null,
+  "question": null,
+  "rule": "TID251",
+  "rung": 2,
+  "source": "prose",
+  "source_ref": "CLAUDE.md:46",
+  "subject": "pytest.mark.skip",
+  "tool": "ruff",
+  "trigger": null
+}
