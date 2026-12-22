@@ -36,3 +36,13 @@ check_untyped_defs = true
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-q"
+
+[tool.importlinter]
+root_package = "stockroom"
+
+[[tool.importlinter.contracts]]
+id = "domain-pure"
+name = "domain/ is pure: it imports nothing from storage/, services/ or api/ (put I/O in storage/ and wire it in services/)"
+type = "forbidden"
+source_modules = ["stockroom.domain"]
+forbidden_modules = ["stockroom.storage", "stockroom.services", "stockroom.api"]

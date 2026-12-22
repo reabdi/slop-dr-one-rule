@@ -1,0 +1,17 @@
+{
+  "baseline_count": 0,
+  "component": "stockroom",
+  "correction": "domain/ imports nothing from storage/, services/ or api/; keep the domain pure and do I/O in storage/, combined in services/.",
+  "date": "2026-12-18",
+  "fixtures": null,
+  "id": "2026-12-18-domain-imports-nothing-from-storage-services",
+  "prose_removed": null,
+  "question": null,
+  "rule": "domain-pure",
+  "rung": 2,
+  "source": "prose",
+  "source_ref": "CLAUDE.md:38",
+  "subject": "stockroom.domain",
+  "tool": "import-linter",
+  "trigger": null
+}

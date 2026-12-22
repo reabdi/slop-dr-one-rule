@@ -3,6 +3,7 @@
 lint:
 	ruff check src tests
 	ruff format --check src tests
+	PYTHONPATH=src lint-imports
 
 typecheck:
 	mypy
