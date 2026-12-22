@@ -1,0 +1,13 @@
+id: no-print-in-src
+language: Python
+severity: error
+message: Do not print() in src/; use get_logger(__name__) from stockroom.log for diagnostics, and write command output to the stream the CLI is given.
+metadata:
+  slop-dr: banned-api
+files:
+  - src/**
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '^(builtins\.)?print$'

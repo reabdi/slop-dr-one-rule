@@ -1,0 +1,17 @@
+{
+  "baseline_count": 0,
+  "component": "stockroom",
+  "correction": "No print() in src/: use get_logger(__name__) from stockroom.log for diagnostics and write command output to the stream the CLI is given.",
+  "date": "2026-12-18",
+  "fixtures": null,
+  "id": "2026-12-18-no-print-in-src-use-get-logger-name",
+  "prose_removed": null,
+  "question": null,
+  "rule": "no-print-in-src",
+  "rung": 2,
+  "source": "prose",
+  "source_ref": "CLAUDE.md:34",
+  "subject": "print",
+  "tool": "ast-grep",
+  "trigger": null
+}
