@@ -1,0 +1,20 @@
+{
+  "checks": [],
+  "components": [
+    {
+      "kind": "api",
+      "name": "stockroom",
+      "paths": [
+        "**"
+      ],
+      "sensitive": true,
+      "stack": "python",
+      "trust_level": 0
+    }
+  ],
+  "exclude": [],
+  "guardrail_changes": "observe",
+  "revert_window": 200,
+  "reviewed": true,
+  "version": 1
+}
