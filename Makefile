@@ -1,4 +1,4 @@
-.PHONY: lint typecheck test check format
+.PHONY: lint typecheck test ratchet check format
 
 lint:
 	ruff check src tests
@@ -10,7 +10,10 @@ typecheck:
 test:
 	pytest
 
-check: lint typecheck test
+ratchet:
+	python3 .slop-dr/bin/check.py check
+
+check: lint typecheck test ratchet
 
 format:
 	ruff format src tests

@@ -1,0 +1,166 @@
+[
+  {
+    "globs": [
+      "*.rs"
+    ],
+    "name": "allow",
+    "regex": "#!?\\[allow\\("
+  },
+  {
+    "globs": [
+      "*"
+    ],
+    "name": "ast-grep-ignore",
+    "regex": "ast-grep-ignore"
+  },
+  {
+    "globs": [
+      "*.rs"
+    ],
+    "name": "expect",
+    "regex": "#!?\\[expect\\("
+  },
+  {
+    "gate": {
+      "globs": [
+        "pyproject.toml",
+        "setup.cfg",
+        ".coveragerc",
+        "tox.ini",
+        "pytest.ini",
+        "noxfile.py",
+        "Makefile",
+        ".github/workflows/*",
+        ".gitlab-ci.yml"
+      ],
+      "regex": "\\bfail_under\\s*=|--cov-fail-under\\b|--fail-under\\b"
+    },
+    "globs": [
+      "*.py"
+    ],
+    "name": "no-cover-py",
+    "regex": "#\\s*pragma:\\s*no\\s*cover\\b"
+  },
+  {
+    "globs": [
+      "*.go"
+    ],
+    "name": "nolint",
+    "regex": "//\\s*nolint\\b"
+  },
+  {
+    "globs": [
+      "*.py",
+      "*.pyi"
+    ],
+    "name": "noqa",
+    "regex": "#\\s*noqa"
+  },
+  {
+    "globs": [
+      "*.py",
+      "*.pyi"
+    ],
+    "name": "pyrefly-ignore",
+    "regex": "#\\s*pyrefly:\\s*ignore"
+  },
+  {
+    "globs": [
+      "*.py",
+      "*.pyi"
+    ],
+    "name": "pyright-ignore",
+    "regex": "#\\s*pyright:\\s*ignore"
+  },
+  {
+    "globs": [
+      "*.sh",
+      "*.bash"
+    ],
+    "name": "shellcheck-disable",
+    "regex": "#\\s*shellcheck\\s+disable"
+  },
+  {
+    "globs": [
+      "*.kt",
+      "*.kts",
+      "*.java"
+    ],
+    "name": "suppress",
+    "regex": "@Suppress(Warnings)?\\("
+  },
+  {
+    "globs": [
+      "*.swift"
+    ],
+    "name": "swiftlint-disable",
+    "regex": "swiftlint:disable"
+  },
+  {
+    "globs": [
+      "*.py"
+    ],
+    "name": "test-retry-py",
+    "observed": true,
+    "regex": "\\bpytest\\.mark\\.flaky\\b|@flaky\\b|--reruns\\b"
+  },
+  {
+    "globs": [
+      "pytest.ini",
+      "pyproject.toml",
+      "setup.cfg",
+      "tox.ini"
+    ],
+    "name": "test-retry-py-config",
+    "observed": true,
+    "regex": "--reruns\\b|^\\s*reruns\\s*="
+  },
+  {
+    "globs": [
+      "*_test.go"
+    ],
+    "name": "test-skip-go",
+    "observed": true,
+    "regex": "\\b(t|b|tb)\\.Skip(f|Now)?\\("
+  },
+  {
+    "globs": [
+      "*.py"
+    ],
+    "name": "test-skip-py",
+    "observed": true,
+    "regex": "\\bpytest\\.(mark\\.)?skip(if)?\\b|@(unittest\\.)?skip(If|Unless)?\\b|\\bunittest\\.skip(If|Unless)?\\b|\\.skipTest\\(|\\braise\\s+(unittest\\.)?SkipTest\\b"
+  },
+  {
+    "globs": [
+      "*.rs"
+    ],
+    "name": "test-skip-rs",
+    "observed": true,
+    "regex": "#\\[ignore\\b"
+  },
+  {
+    "globs": [
+      "*.py"
+    ],
+    "name": "test-xfail-py",
+    "observed": true,
+    "regex": "\\bpytest\\.(mark\\.)?xfail\\b|@(unittest\\.)?expectedFailure\\b"
+  },
+  {
+    "globs": [
+      "*.py",
+      "*.pyi"
+    ],
+    "name": "ty-ignore",
+    "regex": "#\\s*ty:\\s*ignore"
+  },
+  {
+    "globs": [
+      "*.py",
+      "*.pyi"
+    ],
+    "name": "type-ignore",
+    "regex": "#\\s*type:\\s*ignore"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "baseline_count": 0,
+  "component": "stockroom",
+  "correction": "All time comes from stockroom.clock: take a Clock and call clock.now(); never call datetime.now(), datetime.utcnow() or time.time() outside SystemClock.",
+  "date": "2026-12-18",
+  "fixtures": {
+    "bad": ".slop-dr/rules/fixtures/no-system-time/bad.py",
+    "good": ".slop-dr/rules/fixtures/no-system-time/good.py"
+  },
+  "id": "2026-12-18-all-time-comes-from-stockroom-clock-take",
+  "prose_removed": null,
+  "question": null,
+  "rule": "no-system-time",
+  "rung": 2,
+  "source": "prose",
+  "source_ref": "CLAUDE.md:28",
+  "subject": "datetime.now",
+  "tool": "ast-grep",
+  "trigger": null
+}

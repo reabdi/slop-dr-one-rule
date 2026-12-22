@@ -1,0 +1,37 @@
+# slop-dr: managed b696a8bdc4bd
+name: slop-dr
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+permissions:
+  contents: read
+jobs:
+  slop-dr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # slop-dr: your steps (kept on upgrade)
+      - run: pip install -r requirements-dev.txt
+      # slop-dr: end of your steps
+      # The base branch's copy of .slop-dr/bin/ judges the change, so a change cannot loosen its own judge.
+      # On first adoption the base has no copy, and the change's own copy runs.
+      # The base's custom checkers and ast-grep rules are restored too; files the change adds stay.
+      - run: |
+          if git cat-file -e "$BASE_REF:.slop-dr/bin/check.py" 2>/dev/null; then
+            for p in .slop-dr/checkers .slop-dr/rules; do
+              if git cat-file -e "$BASE_REF:$p" 2>/dev/null; then git checkout "$BASE_REF" -- "$p"; fi
+            done
+            git archive "$BASE_REF" .slop-dr/bin | tar -x -C "$RUNNER_TEMP"
+            cd "$RUNNER_TEMP"
+          fi
+          python3 .slop-dr/bin/check.py check --base-ref "$BASE_REF" --repo "$GITHUB_WORKSPACE"
+        env:
+          # On a pull request the base branch; on a push the commit before it.
+          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+      - run: python3 .slop-dr/bin/verify.py ci

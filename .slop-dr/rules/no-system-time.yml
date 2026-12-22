@@ -1,0 +1,18 @@
+id: no-system-time
+language: Python
+severity: error
+message: Take a Clock from stockroom.clock and call clock.now(); only SystemClock may read the system time, so tests can freeze and move time.
+metadata:
+  slop-dr: banned-api
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '^([A-Za-z_][A-Za-z0-9_]*\.)*(datetime\.(now|utcnow)|time\.time)$'
+  not:
+    inside:
+      kind: class_definition
+      has:
+        field: name
+        regex: '^SystemClock$'
+      stopBy: end

@@ -1,0 +1,37 @@
+# slop-dr: managed 993372bbfdd7
+name: slop-dr-tier
+on:
+  pull_request:
+  pull_request_review:
+    types: [submitted, dismissed]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  slop-dr-tier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # slop-dr: your steps (kept on upgrade)
+      # slop-dr: end of your steps
+      # Both events check out the pull request's merge commit, so the head commit is named explicitly; it may be
+      # missing from the clone when the merge ref is stale.
+      # The base branch's copy of .slop-dr/bin/ judges the change, so a change cannot lower its own tier.
+      # On first adoption the base has no copy, and the change's own copy runs.
+      - run: |
+          git cat-file -e "$HEAD_SHA^{commit}" 2>/dev/null || git fetch --no-tags origin "$HEAD_SHA"
+          if git cat-file -e "$BASE_REF:.slop-dr/bin/tier.py" 2>/dev/null; then
+            git archive "$BASE_REF" .slop-dr/bin | tar -x -C "$RUNNER_TEMP"
+            cd "$RUNNER_TEMP"
+          fi
+          python3 .slop-dr/bin/tier.py --base-ref "$BASE_REF" --head-ref "$HEAD_SHA" --repo "$GITHUB_WORKSPACE" --github
+        env:
+          # The base_ref context is empty on pull_request_review; both events' payloads carry the pull request.
+          BASE_REF: origin/${{ github.event.pull_request.base.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GITHUB_TOKEN: ${{ github.token }}

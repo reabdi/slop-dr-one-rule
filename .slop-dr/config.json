@@ -1,5 +1,12 @@
 {
-  "checks": [],
+  "checks": [
+    {
+      "command": "ast-grep scan --json",
+      "cwd": ".",
+      "format": "ast_grep",
+      "tool": "ast-grep"
+    }
+  ],
   "components": [
     {
       "kind": "api",
