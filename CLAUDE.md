@@ -61,3 +61,19 @@ Reviewers check these on every pull request.
   maps them to status codes and exit codes.
 - Keep changes small and focused, and add or update tests alongside the code.
 - Known issues and planned work are in `TODO.md`. If you fix one, remove its entry.
+
+## Checks that enforce the rules (Slop Doctor)
+
+`make check` also runs `lint-imports` (in `make lint`) and the Slop Doctor ratchet
+(`make ratchet`, `python3 .slop-dr/bin/check.py check`); CI runs both. What each rule is checked by:
+
+- Rule 1: ast-grep rule `.slop-dr/rules/no-system-time.yml` (exempts `SystemClock` only).
+- Rule 2: ast-grep rule `.slop-dr/rules/no-print-in-src.yml` (scoped to `src/`).
+- Rules 3 and 4: import-linter contracts `domain-pure` and `api-no-storage` in `pyproject.toml`.
+- Rule 5: Ruff banned-api (TID251) entries for pytest skip and xfail. Deleting a test or
+  loosening an assertion is not machine-checked; reviewers still check it.
+- Rule 6: the ratchet fails on any `# noqa` / `# type: ignore`, and
+  `.slop-dr/checkers/no_config_ignores.py` fails on ignore entries in ruff, mypy or pytest config.
+
+A failing check names the rule and the fix; never silence it, and never edit `.slop-dr/`
+baselines, rules or checkers to get a pass.
