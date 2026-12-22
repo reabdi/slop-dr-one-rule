@@ -6,6 +6,7 @@ import pytest
 from stockroom.api.routes import Router
 from stockroom.clock import FixedClock
 from stockroom.services.container import Services
+from stockroom.storage.db import MIGRATIONS
 
 
 @pytest.fixture
@@ -30,7 +31,26 @@ def place(router: Router, *pairs: tuple[str, int]) -> int:
 
 
 def test_health(router: Router) -> None:
-    assert call(router, "GET", "/health") == (200, {"status": "ok"})
+    status, payload = call(router, "GET", "/health")
+    assert status == 200
+    assert payload == {
+        "status": "ok",
+        "schema_version": len(MIGRATIONS),
+        "expected_schema_version": len(MIGRATIONS),
+    }
+
+
+def test_health_reports_schema_mismatch_as_degraded(router: Router) -> None:
+    router.services.db.conn.execute("PRAGMA user_version = 1")
+
+    status, payload = call(router, "GET", "/health")
+
+    assert status == 200
+    assert payload == {
+        "status": "degraded",
+        "schema_version": 1,
+        "expected_schema_version": len(MIGRATIONS),
+    }
 
 
 def test_unknown_route_and_method(router: Router) -> None:

@@ -23,6 +23,7 @@ from stockroom.domain.errors import (
 )
 from stockroom.log import get_logger
 from stockroom.services.container import Services
+from stockroom.storage.db import MIGRATIONS
 
 logger = get_logger(__name__)
 
@@ -132,7 +133,14 @@ class Router:
     # -- handlers ----------------------------------------------------------
 
     def health(self, request: Request) -> tuple[int, Payload]:
-        return 200, {"status": "ok"}
+        schema_version = self.services.db.schema_version()
+        expected_schema_version = len(MIGRATIONS)
+        status = "ok" if schema_version == expected_schema_version else "degraded"
+        return 200, {
+            "status": status,
+            "schema_version": schema_version,
+            "expected_schema_version": expected_schema_version,
+        }
 
     def list_products(self, request: Request) -> tuple[int, Payload]:
         products = self.services.catalog.list_products(
