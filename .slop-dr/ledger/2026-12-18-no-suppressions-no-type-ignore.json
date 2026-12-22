@@ -1,0 +1,17 @@
+{
+  "baseline_count": 0,
+  "component": "stockroom",
+  "correction": "No suppressions: no # type: ignore, no # noqa, and no ignore entries in the ruff, mypy or pytest config; fix the underlying issue instead.",
+  "date": "2026-12-18",
+  "fixtures": null,
+  "id": "2026-12-18-no-suppressions-no-type-ignore",
+  "prose_removed": null,
+  "question": null,
+  "rule": "no-config-ignores",
+  "rung": 2,
+  "source": "prose",
+  "source_ref": "CLAUDE.md:51",
+  "subject": "config-ignores",
+  "tool": "config-ignores",
+  "trigger": null
+}

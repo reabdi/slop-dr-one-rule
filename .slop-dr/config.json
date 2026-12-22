@@ -11,6 +11,30 @@
       "cwd": ".",
       "format": "ruff",
       "tool": "ruff"
+    },
+    {
+      "command": "python3 .slop-dr/checkers/no_config_ignores.py",
+      "cwd": ".",
+      "format": "generic",
+      "paths": [
+        "pyproject.toml",
+        "**/pyproject.toml",
+        "**/ruff.toml",
+        "**/.ruff.toml",
+        "**/setup.cfg",
+        "**/mypy.ini",
+        "**/.mypy.ini",
+        "**/pytest.ini",
+        "**/tox.ini",
+        "ruff.toml",
+        ".ruff.toml",
+        "setup.cfg",
+        "mypy.ini",
+        ".mypy.ini",
+        "pytest.ini",
+        "tox.ini"
+      ],
+      "tool": "config-ignores"
     }
   ],
   "components": [
